@@ -1,0 +1,25 @@
+-- Var olan bir aracın fiyatını güncelleyin
+select * from arac;
+update arac set Fiyat='900000' where Arac_No=1;
+-- Müşteri adı A veya E ile başlayanların hangi araçları kiraladığı bilgisini görüntüleyen sorguyu yazın
+select Adi as "Müşteri Adı",marka_bilgisi as "Marka Bilgisi",model_bilgisi as "Model Bilgisi" from musteri inner join marka on musteri.Musteri_No=marka.No join model on musteri.Musteri_No=model.No where Adi like 'A%' or adi like 'E%';
+-- En pahalı aracı kiralayan müşterinin bilgilerini ve arabanın bilgilerini getiren sorguyu yazın.
+select Adi as "Müşteri Adı",musteri_no as "Müşteri Numarası",arac_no as "Araç Numarası",marka as "Markası",model as "Modeli",fiyat as "Fiyatı" from musteri inner join arac on musteri.musteri_no=arac.arac_no order by fiyat desc limit 1;
+-- Arabaları markalarına göre kategorize eden sorguyu yazın.
+select arac_no as "Araç Numarası", marka_bilgisi as "Marka Bilgisi", model_bilgisi as "Model Bilgisi" from marka inner join arac on marka.No=arac.marka join model on arac.model=model.No;
+-- Markalarına göre araçların kaç kez kiralandığını veren sorguyu yazın
+select marka_bilgisi as "Marka Bilgisi",Kiralama_Tarihi as "Kiralanma Tarihi" from marka inner join arac on marka.No=arac.marka join kiralama on kiralama.Arac_no=arac.Arac_no;
+-- Araç kiralamaya en az ücret ödeyen müşteriden en çok ücret ödeyen müşteriye doğru sıralama yapan sorguyu yazınız.
+select arac_no as "Araç Numarası",marka as "Markası",model as "Modeli",fiyat as "Fiyatı",Adi as "Müşterinin Adı" from arac inner join musteri on arac.arac_no=musteri.Musteri_No order by fiyat asc;
+-- ---------------------------------------------------------------------------------------------------------------------- --
+--               BU SORULARIN DIŞINDA 3 ADET SORU ÜRETİP YANITLAYINIZ.                    --
+-- Aracın Kaskosu olan Marka ve Modelleri getiren soruyu yazınız.
+select marka_bilgisi as "Markası",model_bilgisi as "Modeli",kasko as "Kasko" 
+from marka inner join arac on marka.No=arac.marka join model on arac.model=model.No where Kasko = true;
+-- Araç marka model yılı ve kilometre bilgisine göre en fazladan en aza doğru veren soruyu yazınız
+select marka_bilgisi as "Markası", model_bilgisi as "Modeli", kilometre as "Kilometre bilgisi",yil as "Aracın Çıkış Tarihi"
+from marka inner join arac on marka.No=arac.marka join model on arac.model=model.No order by yil desc;
+-- ikameti adıyaman da olup arac kiralayan kişileri getir.
+select adi as "Müşterinin adı", soyadı as "Müşterinin soyadı", adres as 
+"müşterinin adresi" , marka_bilgisi as " Marka Bilgisi", model bilgisi , "Model Bilgisi" from musteri inner join marka
+on marka.on=musteri.musteri_no join model on model.no=musteri.musteri_no where adres like "%Adiyaman";

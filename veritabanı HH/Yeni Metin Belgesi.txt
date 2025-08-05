@@ -1,0 +1,86 @@
+-- Personel Tablosu Veri Doldurma
+use arackiralama;
+select * from personel;
+insert into personel values(137651,"Ahmet","Aksu","2001-06-03","2020-01-15",NULL),
+(5922932,"Ali","Kılıc","2000-09-13","2020-05-03",NULL),
+(9764312,"Hüseyin","Hangillioglu","2003-02-20","2022-01-01",NULL),
+(3693117,"Ecem","Tascı","1993-11-12","2019-07-26",NULL),
+(7461329,"Selin","Akıcı","1999-07-29","2020-06-01",NULL),
+(2341263,"Ahmet Hamdi","Tanpınar","1989-02-16","2020-05-15",NULL),
+(6543217,"Güzide","Sude","1997-10-19","2021-11-13",NULL),
+(4657893,"Mert","Ak","1994-12-11","2021-12-30",NULL),
+(8765431,"Sudenaz","Yılmaz","2003-06-09","2021-01-03",NULL),
+(6451231,"Tarkan","Isık","2000-04-12","2020-12-12",NULL);
+-- Marka Tablosu Veri Doldurma
+
+select * from marka;
+insert into marka values
+(1,"AUDI"),
+(2,"MERCEDES"),
+(3,"BMW"),
+(4,"TOFAS"),
+(5,"SKODA"),
+(6,"RENAULT"),
+(7,"NISSAN"),
+(8,"FIAT"),
+(9,"TESLA"),
+(10,"TOYOTA");
+-- ARAC Model Tablosu Veri Doldurma
+select * from model;
+insert into model values
+(1,"A6"),
+(2,"S400"),
+(3,"M5"),
+(4,"KARTAL"),
+(5,"OCTAVİA"),
+(6,"MEGANE"),
+(7,"SKYLINE"),
+(8,"DOBLO"),
+(9,"MODELS"),
+(10,"SUPRA");
+-- Musteri Tablosu Veri Doldurma
+select * from musteri;
+insert into  musteri values
+(1,"HASAN","CELİK","LİSE","Gevrake 14 8890, Yusufeli/Artvin/Türkiye",09874566541),
+(2,"METE","TURK","Üniversite","Kuzucubelen 31 33200, Mezitli/Mersin/Türkiye",09783693576),
+(3,"CENK","TOSUN","ÜNİVERSİTE","Topucak 13 70200 Merkez/Karaman/Turkey",03654123574),
+(4,"KIRAC","TOPCU","İLKOKUL","Sinanlar 8 14902 Gerede/Bolu/Turkey",07946647987),
+(5,"MİRAC","DUZYATAN","Lise","İstasyon 13 43300 Tavşanli/Kütahya/Turkey",07983625644),
+(6,"NURİ CAN","TEPELİ","ORTAOKUL","Ağveren Mah14 2000 Merkez/Adiyaman/Turkey",06453451326),
+(7,"HAMİ","OCAK","Üniversite","Kovalipinar Mezrasi 7 58802, Gürün/Sivas/Turkey",01245645323),
+(8,"MELEK","SU","LİSE","Çömlekçi 32  74110, Merkez/Bartin/Turkey",09764512347),
+(9,"BERKE","KOVACI","Lise","Uyanik Mah. 7 2802, Samsat/Adiyaman/Turkey",09783566452),
+(10,"BERRA","YILMAZ","ORTAOKUL","Üç Evler 9 14652, Yeniçağa/Bolu/Turkey",09786453561);
+update musteri set adi = "ALİ" where musteri_no=3;
+update musteri set adi = "EMRE" where musteri_no=9;
+-- Araç Tablosu Veri Doldurma
+select * from arac;
+insert into arac values
+(1,2018,1,1,415765,true,6540000),
+(2,2020,2,2,98000,true,1320000),
+(3,2020,3,3,18425,true,1450000),
+(4,2019,4,4,27389,true,650000),
+(5,2016,5,5,66600,false,3259000),
+(6,2013,6,6,98750,true,10000000),
+(7,2020,7,7,41000,true,4510000),
+(8,2019,8,8,88000,true,120000),
+(9,2020,9,9,71230,false,1240000),
+(10,2017,10,10,65000,false,542000);
+-- Kiralama Tablosu Veri Doldurma
+select * from kiralama;
+insert into kiralama values
+(1,1,974657,"2019-05-16"),
+(2,2,3245456,"2020-10-04"),
+(3,3,6743215,"2019-02-12"),
+(4,4,1457895,"2020-05-17"),
+(5,5,3564584,"2019-10-02"),
+(6,6,9756945,"2021-10-01"),
+(7,7,2957354,"2019-12-19"),
+(8,8,4567857,"2017-11-23"),
+(9,9,7956454,"2019-03-13"),
+(10,10,4956744,"2021-12-10");
+
+
+
+
+

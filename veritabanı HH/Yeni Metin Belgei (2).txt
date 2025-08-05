@@ -1,0 +1,61 @@
+create schema arackiralama;
+use arackiralama;
+create table Personel(
+sicilno int primary key not null,
+Adi varchar(50) not null,
+Soyadi varchar(50) not null,
+Yasi date not null,
+Ise_Baslama_Tarihi date not null,
+Isten_Ayrılma_Tarihi date null default null
+);
+create table Arac(
+Arac_No int primary key not null,
+Yil int not null,
+Marka int,
+Model int,
+Kilometre int not null,
+Kasko boolean not null,
+Fiyat int not null
+);
+create table Musteri(
+Musteri_No int primary key not null,
+Adi varchar(50) not null,
+Soyadi varchar(50) not null,
+Egitim_Bilgisi varchar(50) not null,
+Adres text not null,
+Telefon bigint not null
+);
+create table Marka(
+No int primary key not null,
+Marka_Bilgisi varchar(100) not null
+);
+create table Model(
+No int primary key not null,
+Model_Bilgisi varchar(100) not null
+);
+create table Kiralama(
+Musteri_No int,
+Arac_No int,
+sicilno int,
+Kiralama_Tarihi date not null
+);
+alter table Arac add constraint Arac_Model
+foreign key (marka)
+references Marka(no);
+alter table Arac add constraint Arac_Marka
+foreign key (model)
+references Model(No);
+alter table Kiralama add constraint Kiralama_Arac
+foreign key (Arac_No)
+references Arac(Arac_No);
+alter table Kiralama add constraint Kiralama_Sicil
+foreign key (sicilno)
+references Personel(sicilno);
+
+alter table Arac change column marka marka int;
+alter table arac change column model model int;
+alter table musteri change column telefon telefon bigint not null;
+alter table arac change column yil yil int not null;
+alter table arac change column fiyat fiyat float not null;
+alter table arac change column fiyat fiyat int not null;
+
